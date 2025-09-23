@@ -13,8 +13,8 @@ export class GrpcClientService implements OnModuleInit {
             options: {
                 package: ['auth', 'users'],
                 protoPath: [
-                    join(process.cwd(), 'apps/api-gateway/src/proto/auth.proto'),
-                    join(process.cwd(), 'apps/api-gateway/src/proto/users.proto'),
+                    join(process.cwd(), 'api-gateway/src/proto/auth.proto'),
+                    join(process.cwd(), 'api-gateway/src/proto/users.proto'),
                 ],
                 url: process.env.GRPC_URL || 'localhost:50051',
             },

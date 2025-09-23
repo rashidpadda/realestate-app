@@ -6,11 +6,11 @@
   "projects": {
     "api-gateway": {
       "type": "application",
-      "root": "apps/api-gateway",
+      "root": "api-gateway",
       "entryFile": "main",
-      "sourceRoot": "apps/api-gateway/src",
+      "sourceRoot": "api-gateway/src",
       "compilerOptions": {
-        "tsConfigPath": "apps/api-gateway/tsconfig.app.json"
+        "tsConfigPath": "api-gateway/tsconfig.app.json"
       }
     },
     "auth": {
