@@ -1,0 +1,26 @@
+import { Controller, Get } from '@nestjs/common';
+import { CompanyService } from './company.service';
+import { GrpcMethod } from '@nestjs/microservices';
+import type { RegisterCompanyInterface } from './interface/index.company.interface';
+import { GlobalPagintion } from 'libs/interface/pagination.interface';
+
+
+@Controller()
+export class CompanyController {
+  constructor(private readonly companyService: CompanyService) { }
+
+  @GrpcMethod('CompanyService', 'RegisterCompany')
+  registerCompany(registerCompanyData: RegisterCompanyInterface) {
+    return this.companyService.registerCompany(registerCompanyData);
+  }
+
+  @GrpcMethod('CompanyService', 'GetCompany')
+  getCompanyDetailById(data: { companyId: number }) {
+    return this.companyService.getCompanyDetailById(data.companyId);
+  }
+  @GrpcMethod('CompanyService', 'ListCompanies')
+  getAllCompaniesList(globalPagintion: GlobalPagintion) {
+    return this.companyService.getAllCompaniesList(globalPagintion);
+  }
+
+}

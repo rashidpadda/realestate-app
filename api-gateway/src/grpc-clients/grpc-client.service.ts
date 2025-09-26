@@ -17,7 +17,7 @@ export class GrpcClientService implements OnModuleInit {
                     join(process.cwd(), 'proto/auth.proto'),
                     join(process.cwd(), 'proto/company.proto'),
                 ],
-                url: process.env.GRPC_AUTH_PORT || 'localhost:50051',
+                url: process.env.GRPC_COMPANY_PORT || 'localhost:50052',
             },
         };
 
@@ -39,7 +39,7 @@ export class GrpcClientService implements OnModuleInit {
         }
 
         this.services['AuthService'] = this.client.getService<any>('AuthService');
-        // this.services['CompanyService'] = this.client.getService<any>('CompanyService');
+        this.services['CompanyService'] = this.client.getService<any>('CompanyService');
     }
 
     getService<T = any>(serviceName: string): T {

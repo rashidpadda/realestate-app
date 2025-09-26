@@ -4,7 +4,7 @@ import { ApiGatewayController } from './api-gateway.controller';
 import { ApiGatewayService } from './api-gateway.service';
 import { GrpcClientModule } from './grpc-clients/grpc-client.module';
 import { AuthController } from './auth/auth.controller';
-// import { CompanyController } from './company/company.controller';
+import { CompanyController } from './company/company.controller';
 
 @Module({
   imports: [
@@ -13,7 +13,7 @@ import { AuthController } from './auth/auth.controller';
     }),
     GrpcClientModule,
   ],
-  controllers: [ApiGatewayController, AuthController],
+  controllers: [ApiGatewayController, AuthController, CompanyController],
   providers: [ApiGatewayService],
 })
 export class ApiGatewayModule { }

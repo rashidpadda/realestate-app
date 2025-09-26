@@ -75,6 +75,29 @@ message GetCompanyResponse {
   bool success = 5;
 }
 
+
+message ListCompaniesRequest {
+  int32 page = 1;
+  int32 pageSize = 2;
+  string search = 3;
+}
+message Pagination {
+    int32 page = 1;
+    int32 pageSize = 2;
+    int32 total = 3;
+    int32 totalPages = 4;
+}
+
+message ListCompaniesResponse {
+    string message = 1;
+    int32 statusCode = 2;
+    repeated GetCompanyData data = 3;
+    Pagination  pagination = 4;
+    string error = 5;
+    bool success = 6;
+}
+
+
 message UpdateCompanyRequest {
   string company_id = 1;
   string company_name = 2;
@@ -105,16 +128,6 @@ message DeleteCompanyResponse {
   string message = 2;
 }
 
-message ListCompaniesRequest {
-  int32 page = 1;
-  int32 page_size = 2;
-}
-
-message ListCompaniesResponse {
-  bool success = 1;
-  string message = 2;
-  repeated GetCompanyResponse companies = 3;
-}
 
 message VerifyCompanyRequest {
   string company_id = 1;
