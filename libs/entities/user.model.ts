@@ -7,9 +7,10 @@ import {
   AutoIncrement,
   CreatedAt,
   UpdatedAt,
+  AllowNull,
 } from 'sequelize-typescript';
 import type { InferAttributes, InferCreationAttributes, CreationOptional } from 'sequelize';
-import { UserRole } from '../enum/user.role';
+import { UserRole, UsersTwoFAStatus } from 'libs/enum/user.enum';
 
 @Table({ tableName: 'users' })
 export class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
@@ -19,7 +20,7 @@ export class User extends Model<InferAttributes<User>, InferCreationAttributes<U
   declare user_id: CreationOptional<number>;
 
   @Column(DataType.STRING)
-  declare username: string;
+  declare userName: string;
 
   @Column(DataType.STRING)
   declare firstName: string;
@@ -38,6 +39,24 @@ export class User extends Model<InferAttributes<User>, InferCreationAttributes<U
     defaultValue: UserRole.CUSTOMER,
   })
   declare role: CreationOptional<UserRole>;
+
+  @AllowNull(true)
+  @Column(DataType.STRING)
+  declare country?: string;
+
+  @AllowNull(true)
+  @Column(DataType.STRING)
+  declare twoFaSecret?: string;
+
+  @AllowNull(true)
+  @Column({ type: DataType.BOOLEAN, defaultValue: false })
+  declare isTwoFaEnabled: boolean;
+
+  @Column({
+    type: DataType.ENUM(...Object.values(UsersTwoFAStatus)),
+    defaultValue: UsersTwoFAStatus.PENDING,
+  })
+  declare twoFAstatus: UsersTwoFAStatus;
 
   @CreatedAt
   @Column({ type: DataType.DATE })

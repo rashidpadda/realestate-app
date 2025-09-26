@@ -1,4 +1,4 @@
-import { Module } from '@nestjs/common';
+import { forwardRef, Module } from '@nestjs/common';
 
 import { SequelizeModule } from '@nestjs/sequelize';
 import { ConfigModule } from '@nestjs/config';
@@ -6,6 +6,10 @@ import { User } from 'libs/entities/user.model';
 import { AuthController } from './auth.controller';
 import databaseConfig from './database/database.config';
 import { AuthService } from './auth.service';
+import { User2faService } from './user-twofa.service';
+import { JwtModule } from '@nestjs/jwt';
+import { CustomCacheModule } from 'cache/custom.cache.module';
+import { CustomCacheService } from 'cache/custom.cache.service';
 
 const env = process.env.NODE_ENV || 'dev';
 
@@ -30,9 +34,11 @@ console.log(databaseConfig[env]);
       models: [User],
     }),
     SequelizeModule.forFeature([User]),
+    JwtModule,
+    CustomCacheModule
 
   ],
   controllers: [AuthController],
-  providers: [AuthService],
+  providers: [AuthService, User2faService, CustomCacheService],
 })
 export class AuthModule { }

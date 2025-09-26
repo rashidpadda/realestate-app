@@ -10,8 +10,8 @@ async function bootstrap() {
       transport: Transport.GRPC,
       options: {
         package: 'auth',
-        protoPath: join(process.cwd(), 'apps/auth/proto/auth.proto'),
-        url: `0.0.0.0:${process.env.GRPC_PORT || 50051}`,
+        protoPath: join(process.cwd(), 'proto/auth.proto'),
+        url: `0.0.0.0:${process.env.GRPC_AUTH_PORT || 50051}`,
       },
     });
 

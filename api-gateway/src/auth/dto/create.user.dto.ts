@@ -1,7 +1,7 @@
 import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
 
 export class CreateUserDto {
-  @IsNotEmpty({ message: 'Name is required' })
+  @IsNotEmpty({ message: 'UserName is required' })
   @IsString()
   userName: string;
 
@@ -27,5 +27,6 @@ export class CreateUserDto {
   confirmPassword: string;
 
   @IsNotEmpty({ message: 'Role is required' })
-  role: import('../enum/user.role').UserRole;
+  role: string;
+
 }

@@ -3,6 +3,8 @@ import { ConfigModule } from '@nestjs/config';
 import { ApiGatewayController } from './api-gateway.controller';
 import { ApiGatewayService } from './api-gateway.service';
 import { GrpcClientModule } from './grpc-clients/grpc-client.module';
+import { AuthController } from './auth/auth.controller';
+// import { CompanyController } from './company/company.controller';
 
 @Module({
   imports: [
@@ -11,7 +13,7 @@ import { GrpcClientModule } from './grpc-clients/grpc-client.module';
     }),
     GrpcClientModule,
   ],
-  controllers: [ApiGatewayController],
+  controllers: [ApiGatewayController, AuthController],
   providers: [ApiGatewayService],
 })
 export class ApiGatewayModule { }

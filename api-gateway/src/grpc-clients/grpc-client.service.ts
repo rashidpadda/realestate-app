@@ -7,16 +7,17 @@ export class GrpcClientService implements OnModuleInit {
     private client: ClientGrpc;
     private services: Record<string, any> = {};
 
+
     async onModuleInit() {
         const options: ClientOptions = {
             transport: Transport.GRPC,
             options: {
-                package: ['auth', 'users'],
+                package: ['auth', 'company'],
                 protoPath: [
-                    join(process.cwd(), 'api-gateway/src/proto/auth.proto'),
-                    join(process.cwd(), 'api-gateway/src/proto/users.proto'),
+                    join(process.cwd(), 'proto/auth.proto'),
+                    join(process.cwd(), 'proto/company.proto'),
                 ],
-                url: process.env.GRPC_URL || 'localhost:50051',
+                url: process.env.GRPC_AUTH_PORT || 'localhost:50051',
             },
         };
 
@@ -38,7 +39,7 @@ export class GrpcClientService implements OnModuleInit {
         }
 
         this.services['AuthService'] = this.client.getService<any>('AuthService');
-        this.services['UsersService'] = this.client.getService<any>('UsersService');
+        // this.services['CompanyService'] = this.client.getService<any>('CompanyService');
     }
 
     getService<T = any>(serviceName: string): T {
