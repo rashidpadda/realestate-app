@@ -1,0 +1,146 @@
+import { Injectable } from '@nestjs/common';
+import { RegisterCompanyInterface } from './interface/index.company.interface';
+import { Company } from './entities/companies.model';
+import { InjectModel } from '@nestjs/sequelize';
+import { MicroserviceException } from 'libs/exception/microservice-exception';
+import { ApiResponse } from 'libs/utils/apiResponse';
+import { Op } from 'sequelize';
+
+@Injectable()
+export class CompanyService {
+  constructor(
+    @InjectModel(Company)
+    private readonly companyModel: typeof Company,
+
+  ) { }
+
+  async registerCompany(registerCompanyInterface: RegisterCompanyInterface) {
+    try {
+      const {
+        companyName,
+        companyEmail,
+        companyTradeMark,
+        noOfEmployees,
+        address,
+        city,
+        state,
+        country,
+        phone,
+        companyLogo,
+        website,
+        verified = false,
+      } = registerCompanyInterface;
+
+      // Check for existing company by unique fields
+      const existingCompany = await this.companyModel.findOne({
+        where: {
+          [Op.or]: [
+            { companyName },
+            { companyEmail },
+            ...(companyTradeMark ? [{ companyTradeMark }] : []),
+          ],
+        },
+      });
+
+      if (existingCompany) {
+        if (existingCompany.companyName === companyName) {
+          throw MicroserviceException.Conflict("Company with this name already exists");
+        }
+        if (existingCompany.companyEmail === companyEmail) {
+          throw MicroserviceException.Conflict("Company with this email already exists");
+        }
+        if (companyTradeMark && existingCompany.companyTradeMark === companyTradeMark) {
+          throw MicroserviceException.Conflict("Company with this trade mark already exists");
+        }
+      }
+
+      // Create new company
+      const company = await this.companyModel.create({
+        companyName,
+        companyEmail,
+        companyTradeMark,
+        noOfEmployees,
+        address,
+        city,
+        state,
+        country,
+        phone,
+        companyLogo,
+        website,
+        verified,
+      });
+
+
+      const companyData = {
+        // companyId: company.companyId,
+        companyName: company.companyName,
+        companyEmail: company.companyEmail,
+        companyTradeMark: company.companyTradeMark,
+        website: company.website,
+        companyLogo: company.companyLogo,
+        verified: company.verified
+      };
+
+      return new ApiResponse(
+        "Company registered successfully",
+        201,
+        companyData,
+        '',
+        true
+      );
+    } catch (error) {
+      if (error instanceof MicroserviceException) {
+        throw error;
+      }
+      throw MicroserviceException.InternalError(
+        error.message || "An unexpected error occurred",
+      );
+    }
+  }
+
+
+  async getCompanyDetailById(companyId: number) {
+    try {
+      const company = await this.companyModel.findOne({ where: { companyId } });
+
+      if (!company) {
+        throw MicroserviceException.NotFound('Company not found');
+      }
+
+      const getCompanyData = {
+        companyId: company.companyId?.toString(),
+        companyName: company.companyName,
+        companyEmail: company.companyEmail,
+        companyTradeMark: company.companyTradeMark,
+        verified: company.verified,
+        noOfEmployees: company.noOfEmployees,
+        address: company.address,
+        city: company.city,
+        state: company.state,
+        country: company.country,
+        phone: company.phone,
+        companyLogo: company.companyLogo,
+        website: company.website,
+      };
+
+      return new ApiResponse(
+        'Company fetched successfully',
+        200,
+        getCompanyData,
+        '',
+        true
+      );
+    } catch (error) {
+      if (error instanceof MicroserviceException) {
+        throw error;
+      }
+      throw MicroserviceException.InternalError(
+        error.message || 'An unexpected error occurred',
+      );
+    }
+  }
+
+
+}
+
+

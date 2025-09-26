@@ -1,0 +1,137 @@
+syntax = "proto3";
+
+package company;
+
+service CompanyService {
+  rpc RegisterCompany(RegisterCompanyRequest) returns (RegisterCompanyResponse);
+  rpc GetCompany (GetCompanyRequest) returns (GetCompanyResponse);
+  rpc UpdateCompany (UpdateCompanyRequest) returns (UpdateCompanyResponse);
+  rpc DeleteCompany (DeleteCompanyRequest) returns (DeleteCompanyResponse);
+  rpc ListCompanies (ListCompaniesRequest) returns (ListCompaniesResponse);
+  rpc VerifyCompany (VerifyCompanyRequest) returns (VerifyCompanyResponse);
+  rpc UnverifyCompany (UnverifyCompanyRequest) returns (UnverifyCompanyResponse);
+
+
+  message RegisterCompanyRequest {
+  string companyName = 1;
+  string companyEmail = 2;
+  string companyTradeMark = 3;
+  int32 noOfEmployees = 4;
+  string address = 5;
+  string city = 6;
+  string state = 7;
+  string country = 8;
+  string phone = 9;
+  string companyLogo = 10;
+  string website = 11;
+  bool verified = 12;
+}
+
+message CompanyData {
+  int32 companyId = 1;
+  string companyName = 2;
+  string companyEmail = 3;
+  string companyTradeMark = 4;
+  string website = 5;
+  string companyLogo = 6;
+  bool verified = 7;
+
+}
+
+message RegisterCompanyResponse {
+  string message = 1;
+  int32 statusCode = 2;
+  CompanyData data = 3;
+  string error = 4;
+  bool success = 5;
+}
+
+message GetCompanyRequest {
+  string company_id = 1;
+}
+
+
+message GetCompanyData {
+  string companyId = 1;
+  string companyName = 2;
+  string companyEmail = 3;
+  string companyTradeMark = 4;
+  bool verified = 5;
+  int32 noOfEmployees = 6;
+  string address = 7;
+  string city = 8;
+  string state = 9;
+  string country = 10;
+  string phone = 11;
+  string companyLogo = 12;
+  string website = 13;
+}
+
+message GetCompanyResponse {
+  string message = 1;
+  int32 statusCode = 2;
+  GetCompanyData data = 3;
+  string error = 4;
+  bool success = 5;
+}
+
+message UpdateCompanyRequest {
+  string company_id = 1;
+  string company_name = 2;
+  string company_email = 3;
+  bool verified = 4;
+  string company_trade_mark = 5;
+  int32 no_of_employees = 6;
+  string address = 7;
+  string city = 8;
+  string state = 9;
+  string country = 10;
+  string phone = 11;
+  string company_logo = 12;
+  string website = 13;
+}
+
+message UpdateCompanyResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message DeleteCompanyRequest {
+  string company_id = 1;
+}
+
+message DeleteCompanyResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message ListCompaniesRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message ListCompaniesResponse {
+  bool success = 1;
+  string message = 2;
+  repeated GetCompanyResponse companies = 3;
+}
+
+message VerifyCompanyRequest {
+  string company_id = 1;
+}
+
+message VerifyCompanyResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message UnverifyCompanyRequest {
+  string company_id = 1;
+}
+
+message UnverifyCompanyResponse {
+  bool success = 1;
+  string message = 2;
+}
+}
+
