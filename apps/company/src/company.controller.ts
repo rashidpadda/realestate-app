@@ -23,4 +23,15 @@ export class CompanyController {
     return this.companyService.getAllCompaniesList(globalPagintion);
   }
 
+  @GrpcMethod('CompanyService', 'DeleteCompany')
+  deleteCompanyById(data: { companyId: number }) {
+    return this.companyService.deleteCompanyById(data.companyId);
+  }
+
+  @GrpcMethod('CompanyService', 'UpdateCompany')
+  updateCompanyById(data: { companyId: number } & RegisterCompanyInterface) {
+    const { companyId, ...updateData } = data;
+    return this.companyService.updateCompanyById(companyId, updateData as RegisterCompanyInterface);
+  }
+
 }

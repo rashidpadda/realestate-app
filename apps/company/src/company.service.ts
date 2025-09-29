@@ -206,6 +206,90 @@ export class CompanyService {
     }
   }
 
+  async updateCompanyById(
+    companyId: number,
+    updateData: RegisterCompanyInterface
+  ) {
+    try {
+      const [affectedRows, [updatedCompany]] = await this.companyModel.update(
+        updateData,
+        {
+          where: { companyId },
+          returning: true,
+        }
+      );
+
+      if (!affectedRows || !updatedCompany) {
+        throw MicroserviceException.NotFound('Company not found');
+      }
+
+      // Map only the required fields
+      const responseData = {
+        companyId: updatedCompany.companyId?.toString(),
+        companyName: updatedCompany.companyName,
+        companyEmail: updatedCompany.companyEmail,
+        companyTradeMark: updatedCompany.companyTradeMark,
+        verified: updatedCompany.verified,
+        noOfEmployees: updatedCompany.noOfEmployees,
+        address: updatedCompany.address,
+        city: updatedCompany.city,
+        state: updatedCompany.state,
+        country: updatedCompany.country,
+        phone: updatedCompany.phone,
+        companyLogo: updatedCompany.companyLogo,
+        website: updatedCompany.website,
+      };
+
+      return new ApiResponse(
+        'Company updated successfully',
+        200,
+        responseData,
+        undefined,
+        '',
+        true
+      );
+    } catch (error) {
+      if (error instanceof MicroserviceException) {
+        throw error;
+      }
+      throw MicroserviceException.InternalError(
+        error?.message || 'An unexpected error occurred'
+      );
+    }
+  }
+
+
+
+  async deleteCompanyById(companyId: number) {
+    try {
+      const company = await this.companyModel.findOne({ where: { companyId } });
+
+      if (!company) {
+        throw MicroserviceException.NotFound('Company not found');
+      }
+
+      await company.destroy();
+
+      return new ApiResponse(
+        'Company deleted successfully',
+        200,
+        null,
+        undefined,
+        '',
+        true
+      );
+    } catch (error) {
+      if (error instanceof MicroserviceException) {
+        throw error;
+      }
+      throw MicroserviceException.InternalError(
+        error.message || 'An unexpected error occurred'
+      );
+    }
+  }
+
+
+
 
 }
 

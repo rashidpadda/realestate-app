@@ -1,4 +1,4 @@
-import { Controller, Post, Body, Get, Param, Query } from '@nestjs/common';
+import { Controller, Post, Body, Get, Param, Query, Delete, Put } from '@nestjs/common';
 import { GrpcClientService } from '../grpc-clients/grpc-client.service';
 import callGrpc from '../utils/callGrpc';
 import { RegisterCompanyDto } from './dto/create.company.dto';
@@ -54,6 +54,29 @@ export class CompanyController {
         );
     }
 
+    @Delete('delete/:companyId')
+    async deleteCompanyById(@Param('companyId') companyId: number) {
+        return await callGrpc(
+            () => this.getCompanyService(),
+            'DeleteCompany',
+            { companyId: companyId },
+            'Failed to delete the company'
+        );
+    }
+
+    @Put('update/:companyId')
+    async updateCompanyById(
+        @Param('companyId') companyId: number,
+        @Body() body: RegisterCompanyDto
+    ) {
+        const payload = { companyId: Number(companyId), ...body };
+        return callGrpc(
+            () => this.getCompanyService(),
+            'UpdateCompany',
+            payload,
+            'Failed to update the company'
+        );
+    }
 
 
 }
