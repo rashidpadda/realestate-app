@@ -13,15 +13,6 @@
         "tsConfigPath": "api-gateway/tsconfig.app.json"
       }
     },
-    "auth": {
-      "type": "application",
-      "root": "apps/auth",
-      "entryFile": "main",
-      "sourceRoot": "apps/auth/src",
-      "compilerOptions": {
-        "tsConfigPath": "apps/auth/tsconfig.app.json"
-      }
-    },
     "company": {
       "type": "application",
       "root": "apps/company",
@@ -31,13 +22,13 @@
         "tsConfigPath": "apps/company/tsconfig.app.json"
       }
     },
-    "users-service": {
+    "users": {
       "type": "application",
-      "root": "apps/users-service",
+      "root": "apps/users",
       "entryFile": "main",
-      "sourceRoot": "apps/users-service/src",
+      "sourceRoot": "apps/users/src",
       "compilerOptions": {
-        "tsConfigPath": "apps/users-service/tsconfig.app.json"
+        "tsConfigPath": "apps/users/tsconfig.app.json"
       }
     }
   }

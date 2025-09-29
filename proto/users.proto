@@ -3,26 +3,162 @@ syntax = "proto3";
 package users;
 
 service UsersService {
-  rpc GetUser (UserRequest) returns (UserResponse);
-  rpc CreateUser (CreateUserRequest) returns (UserResponse);
+  rpc Register(RegisterRequest) returns (RegisterResponse);
+  rpc VerifyEmail(VerifyEmailRequest) returns (VerifyEmailResponse);
+  rpc Login(LoginRequest) returns (LoginResponse);
+  rpc Logout(LogoutRequest) returns (LogoutResponse);
+  rpc Generate2FA(Generate2FARequest) returns (Generate2FAResponse);
+  rpc Verify2FA(Verify2FARequest) returns (Verify2FAResponse);
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse);
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+  rpc DeleteUser(DeleteUserRequest) returns (DeleteUserResponse);
 }
 
-message UserRequest {
-  int32 id = 1;
+
+message RegisterRequest {
+  string userName = 1;
+  string firstName = 2;
+  string lastName = 3;
+  string email = 4;
+  string password = 5;
+  string confirmPassword = 6;
+  string role = 7;
 }
 
-message CreateUserRequest {
-  string name = 1;
+message RegisterResponse {
+  string userName = 1;
   string email = 2;
-  string password_hash = 3;
-  string role = 4;
+  string firstName = 3;
+  string lastName = 4;
+  string role = 5;
+  string token = 6;
+  string qrCode = 7;
+  string twoFAstatus = 8;
+    bool isTwoFaEnabled = 9;
+    bool emailVerificationSent = 10;
 }
 
-message UserResponse {
-  int32 user_id = 1;
-  string name = 2;
-  string email = 3;
-  string role = 4;
-  string created_at = 5;
-  string updated_at = 6;
+message VerifyEmailRequest {
+  string token = 1; // email verification token
+}
+
+message VerifyEmailResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message LoginRequest {
+  string userName = 1;
+  string password = 2;
+  string twoFactorCode = 3; // optional
+}
+
+message LoginResponse {
+  string emailVerificationToken = 1;
+  string email = 2;
+  string otp = 3;
+  string firstName = 4;
+  string lastName = 5;
+}
+message LogoutRequest {
+  string userId = 1;
+}
+
+message LogoutResponse {
+  string message = 1;
+}
+
+message Generate2FARequest {
+  string userId = 1;
+}
+
+message Generate2FAResponse {
+  string secret = 1;
+  string qrCode = 2; // base64 QR for authenticator apps
+}
+
+message Verify2FARequest {
+  string token = 1;
+  string otp = 2;
+}
+
+message Verify2FAResponse {
+  string accessToken = 1;
+  string user_id = 2;
+  string userName = 3;
+  string email = 4;
+  bool isTwoFaEnabled = 5;
+  string twoFaSecret = 6;
+  string twoFAstatus = 7;
+  string firstName = 8;
+  string lastName = 9;
+  string country = 10;
+}
+
+message UserData {
+  int32 userId = 1;
+  string userName = 2;
+  string firstName = 3;
+  string lastName = 4;
+  string email = 5;
+  string role = 6;
+  bool isActive = 7;
+  string createdAt = 8;
+  string updatedAt = 9;
+}
+
+
+message GetUserRequest {
+  int32 userId = 1;
+}
+
+message GetUserResponse {
+  string message = 1;
+  int32 statusCode = 2;
+  UserData data = 3;
+  string error = 4;
+  bool success = 5;
+}
+
+message ListUsersRequest {
+  int32 page = 1;
+  int32 pageSize = 2;
+}
+
+message ListUsersResponse {
+  string message = 1;
+  int32 statusCode = 2;
+  repeated UserData users = 3;
+  string error = 4;
+  bool success = 5;
+  int32 total = 6;
+}
+
+message UpdateUserRequest {
+  int32 userId = 1;
+  string firstName = 2;
+  string lastName = 3;
+  string email = 4;
+  string role = 5;
+  bool isActive = 6;
+}
+
+message UpdateUserResponse {
+  string message = 1;
+  int32 statusCode = 2;
+  UserData data = 3;
+  string error = 4;
+  bool success = 5;
+}
+
+message DeleteUserRequest {
+  int32 userId = 1;
+}
+
+message DeleteUserResponse {
+  string message = 1;
+  int32 statusCode = 2;
+  bool success = 3;
+  string error = 4;
 }
