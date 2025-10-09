@@ -29,4 +29,6 @@ export class CreateUserDto {
   @IsNotEmpty({ message: 'Role is required' })
   role: string;
 
+  @IsNotEmpty({ message: 'Country is required' })
+  country: string;
 }

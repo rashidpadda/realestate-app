@@ -1,9 +1,11 @@
 export enum UserRole {
-    ADMIN = 'Admin',
-    CUSTOMER = 'Customer',
+  ADMIN = 'admin',
+  COMPANY = 'company',
+  AGENT = 'agent',
+  CUSTOMER = 'customer',
 }
 
 export enum UsersTwoFAStatus {
-    PENDING = 'pending',
-    COMPLETED = 'completed',
+  PENDING = 'pending',
+  COMPLETED = 'completed',
 }

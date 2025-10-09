@@ -2,37 +2,37 @@ import { Module } from '@nestjs/common';
 import { CompanyController } from './company.controller';
 import { CompanyService } from './company.service';
 import { SequelizeModule } from '@nestjs/sequelize';
-import { ConfigModule } from '@nestjs/config';
 import databaseConfig from './database/database.config';
 import { Company } from './entities/companies.model';
+import * as dotenv from 'dotenv';
+import { EnvConfigService } from 'libs/config/src';
+import { MicroserviceException } from 'libs/exception/microservice-exception';
+dotenv.config({ path: 'apps/company/.env' });
+const envConfig = new EnvConfigService();
+const env = envConfig.get('NODE_ENV') || 'dev';
+const config = databaseConfig[env];
 
-const env = process.env.NODE_ENV || 'dev';
-
-console.log(databaseConfig[env]);
-
+if (!env) {
+  MicroserviceException.NotFound('Environment not slected');
+}
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-      envFilePath: 'apps/company/.env',
-    }),
     SequelizeModule.forRoot({
-      dialect: databaseConfig[env].dialect as any,
-      host: databaseConfig[env].host,
-      port: databaseConfig[env].port,
-      username: databaseConfig[env].username,
-      password: databaseConfig[env].password,
-      database: databaseConfig[env].database,
-      logging: databaseConfig[env].logging,
+      dialect: (config.dialect as any) || 'postgres',
+      host: config.host,
+      port: config.port,
+      username: config.username,
+      password: config.password,
+      database: config.database,
+      logging: config.logging,
       autoLoadModels: true,
       synchronize: true,
       models: [Company],
     }),
     SequelizeModule.forFeature([Company]),
-
   ],
   controllers: [CompanyController],
   providers: [CompanyService],
 })
-export class CompanyModule { }
+export class CompanyModule {}

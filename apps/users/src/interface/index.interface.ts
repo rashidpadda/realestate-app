@@ -1,53 +1,52 @@
 export interface RegisterRequestInterface {
-    userName: string;
-    firstName: string;
-    lastName: string;
-    email: string;
-    password: string;
-    confirmPassword: string;
-    role: any;
-    twoFAstatus: any
+  userName: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+  role: any;
+  twoFAstatus: any;
+  country: string;
 }
 
 export interface LoginRequestInterface {
-    userName: string;
-    password: string;
-    twoFactorCode?: string;
+  userName: string;
+  password: string;
+  twoFactorCode?: string;
 }
 
 export interface LogoutRequestInterface {
-    userId: string;
+  userId: string;
 }
 
-
-
-
-
+export interface GetUserDetailRequestInterface {
+  userId: number;
+}
 
 export interface Verify2FARequestInterface {
-    token: string;
-    otp: string;
+  token: string;
+  otp: string;
 }
 
 export interface Generate2FARequestInterface {
-    userId: string;
+  userId: string;
 }
 
 export interface ValidateTokenRequestInterface {
-    token: string;
+  token: string;
 }
 
 export interface RequestPasswordResetRequestInterface {
-    email: string;
+  email: string;
 }
 
 export interface ChangePasswordRequestInterface {
-    userId: string;
-    oldPassword: string;
-    newPassword: string;
+  userId: string;
+  oldPassword: string;
+  newPassword: string;
 }
 
 export interface VerifyEmailRequestInterface {
-    token: string;
+  token: string;
 }
-

@@ -1,10 +1,8 @@
-// Description: This file contains the database configuration for the application.
-import * as dotenv from 'dotenv';
-dotenv.config();
+import { EnvConfigService } from 'libs/config/src/index.js';
 
 interface DbConfig {
-  username: string | null;
-  password: string | null;
+  username: string;
+  password: string;
   database: string;
   host: string;
   dialect: string;
@@ -18,33 +16,43 @@ interface Config {
   prod: DbConfig;
 }
 
+// Create a singleton EnvConfigService instance
+const envConfig = new EnvConfigService();
+
+function getStringOrDefault(value: any, defaultValue: string): string {
+  // Always return a string, never null or undefined
+  if (typeof value === 'string') return value;
+  if (value === null || value === undefined) return defaultValue;
+  return String(value);
+}
+
 const databaseConfig: Config = {
   dev: {
-    username: process.env.DB_USERNAME || 'postgres',
-    password: process.env.DB_PASSWORD || 'Pass_1122',
-    database: process.env.DB_NAME || 'dev_users_module_db',
-    host: process.env.DB_HOST || 'localhost',
-    dialect: process.env.DB_DIALECT || 'postgres',
-    logging: process.env.DB_LOGGING === 'true' || false,
-    port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 5432,
+    username: getStringOrDefault(envConfig.get('DB_USERNAME'), 'postgres'),
+    password: getStringOrDefault(envConfig.get('DB_PASSWORD'), 'Pass_1122'),
+    database: getStringOrDefault(envConfig.get('DB_NAME'), 'dev_users_module_db'),
+    host: getStringOrDefault(envConfig.get('DB_HOST'), 'localhost'),
+    dialect: getStringOrDefault(envConfig.get('DB_DIALECT'), 'postgres'),
+    logging: envConfig.get('DB_LOGGING') === 'true' || false,
+    port: envConfig.get('DB_PORT') ? parseInt(envConfig.get('DB_PORT')) : 5432,
   },
   test: {
-    username: process.env.DB_USERNAME || 'postgres',
-    password: process.env.DB_PASSWORD || '',
-    database: process.env.DB_NAME || 'test_users_module_db',
-    host: process.env.DB_HOST || 'localhost',
-    dialect: process.env.DB_DIALECT || 'postgres',
-    logging: process.env.DB_LOGGING === 'true' || false,
-    port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 5432,
+    username: getStringOrDefault(envConfig.get('DB_USERNAME'), 'postgres'),
+    password: getStringOrDefault(envConfig.get('DB_PASSWORD'), ''), // empty string is valid
+    database: getStringOrDefault(envConfig.get('DB_NAME'), 'test_users_module_db'),
+    host: getStringOrDefault(envConfig.get('DB_HOST'), 'localhost'),
+    dialect: getStringOrDefault(envConfig.get('DB_DIALECT'), 'postgres'),
+    logging: envConfig.get('DB_LOGGING') === 'true' || false,
+    port: envConfig.get('DB_PORT') ? parseInt(envConfig.get('DB_PORT')) : 5432,
   },
   prod: {
-    username: process.env.DB_USERNAME || 'postgres',
-    password: process.env.DB_PASSWORD || 'password',
-    database: process.env.DB_NAME || 'prod_users_module_db',
-    host: process.env.DB_HOST || 'localhost',
-    dialect: process.env.DB_DIALECT || 'postgres',
-    logging: process.env.DB_LOGGING === 'true' || false,
-    port: process.env.DB_PORT ? parseInt(process.env.DB_PORT) : 5432,
+    username: getStringOrDefault(envConfig.get('DB_USERNAME'), 'postgres'),
+    password: getStringOrDefault(envConfig.get('DB_PASSWORD'), 'password'),
+    database: getStringOrDefault(envConfig.get('DB_NAME'), 'prod_users_module_db'),
+    host: getStringOrDefault(envConfig.get('DB_HOST'), 'localhost'),
+    dialect: getStringOrDefault(envConfig.get('DB_DIALECT'), 'postgres'),
+    logging: envConfig.get('DB_LOGGING') === 'true' || false,
+    port: envConfig.get('DB_PORT') ? parseInt(envConfig.get('DB_PORT')) : 5432,
   },
 };
 

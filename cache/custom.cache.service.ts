@@ -1,22 +1,22 @@
 import { Injectable, OnModuleInit } from '@nestjs/common';
 import Redis from 'ioredis';
-import { ConfigService } from '@nestjs/config';
+import { EnvConfigService } from 'libs/config/src';
 
 @Injectable()
 export class CustomCacheService implements OnModuleInit {
   private client: Redis;
 
-  constructor(private configService: ConfigService) { }
+  constructor(private readonly envConfig: EnvConfigService) {}
 
   onModuleInit() {
-    const host = this.configService.get<string>('REDIS_HOST');
-    const port = this.configService.get<string>('REDIS_PORT');
-    const password = this.configService.get<string>('REDIS_PASSWORD');
+    const host = this.envConfig.get('REDIS_HOST');
+    const port = this.envConfig.get('REDIS_PORT');
+    const password = this.envConfig.get('REDIS_PASSWORD');
 
     console.log('CustomCacheService Redis Config:', {
       host,
       port,
-      hasPassword: !!password
+      hasPassword: !!password,
     });
 
     this.client = new Redis({
@@ -27,7 +27,7 @@ export class CustomCacheService implements OnModuleInit {
         console.log(`Redis reconnection attempt ${times}`);
         const delay = Math.min(times * 50, 2000);
         return delay;
-      }
+      },
     });
 
     this.client.on('error', (err) => {

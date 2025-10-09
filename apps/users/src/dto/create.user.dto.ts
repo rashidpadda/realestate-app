@@ -27,5 +27,5 @@ export class CreateUserDto {
   confirmPassword: string;
 
   @IsNotEmpty({ message: 'Role is required' })
-  role: import('../enum/user.role').UserRole;
+  role: import('../enum/user.role.js').UserRole;
 }

@@ -8,7 +8,6 @@
 //   ) {}
 // }
 
-
 export class ApiResponse<T> {
   constructor(
     public message: string,
@@ -18,9 +17,9 @@ export class ApiResponse<T> {
       page: number;
       pageSize: number;
       total: number;
-      totalPages: number
+      totalPages: number;
     },
     public error: string = '',
     public success: boolean = true,
-  ) { }
+  ) {}
 }

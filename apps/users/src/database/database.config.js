@@ -1,4 +1,4 @@
-require('ts-node/register'); // Registers TypeScript support at runtime
+require('ts-node/register');
 
 const databaseConfig = require('./database.config.ts').default;
 // console.log('Database configuration loaded:', databaseConfig);

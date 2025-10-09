@@ -1,7 +1,7 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { INestApplication } from '@nestjs/common';
 import * as request from 'supertest';
-import { CompanyModule } from '../src/company.module';
+import { CompanyModule } from '../src/company.module.js';
 
 describe('CompanyController (e2e)', () => {
   let app: INestApplication;
@@ -16,9 +16,6 @@ describe('CompanyController (e2e)', () => {
   });
 
   it('/ (GET)', () => {
-    return request.default(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+    return request.default(app.getHttpServer()).get('/').expect(200).expect('Hello World!');
   });
 });

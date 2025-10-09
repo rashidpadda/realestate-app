@@ -1,14 +1,15 @@
-// src/database/database.providers.ts
 import { Sequelize } from 'sequelize-typescript';
 import databaseConfig from './database.config';
-// import { User } from '../entities/user.model';
 import { SEQUELIZE } from '../../../../libs/utils/constants';
+import { EnvConfigService } from 'libs/config/src';
+
+const envConfig = new EnvConfigService();
 
 export const databaseProviders = [
   {
     provide: SEQUELIZE,
     useFactory: async () => {
-      const env = process.env.NODE_ENV || 'development';
+      const env = envConfig.get('NODE_ENV') || 'development';
       const config = databaseConfig[env];
 
       const sequelize = new Sequelize({

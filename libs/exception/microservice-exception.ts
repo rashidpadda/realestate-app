@@ -8,14 +8,14 @@ interface ExceptionPayload {
 }
 
 export enum MicroserviceErrorCode {
-    BAD_REQUEST = 400,
-    UNAUTHORIZED = 401,
-    FORBIDDEN = 403,
-    NOT_FOUND = 404,
-    CONFLICT = 409,
-    UNPROCESSABLE_ENTITY = 422,
-    INTERNAL_ERROR = 500,
-  }
+  BAD_REQUEST = 400,
+  UNAUTHORIZED = 401,
+  FORBIDDEN = 403,
+  NOT_FOUND = 404,
+  CONFLICT = 409,
+  UNPROCESSABLE_ENTITY = 422,
+  INTERNAL_ERROR = 500,
+}
 
 export class MicroserviceException extends RpcException {
   constructor(payload: ExceptionPayload) {

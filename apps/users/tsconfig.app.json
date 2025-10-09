@@ -5,12 +5,23 @@
     "outDir": "../../dist/apps/users"
   },
   "include": [
+<<<<<<< HEAD
     "src/**/*"
+=======
+    "src/**/*",
+    "src/**/*.ts",
+    ".eslintrc.js",
+    "nest-cli.json"
+>>>>>>> feature/user-service
   ],
   "exclude": [
     "node_modules",
     "dist",
     "test",
+<<<<<<< HEAD
     "**/*spec.ts"
+=======
+    "**/*spec.ts",
+>>>>>>> feature/user-service
   ]
 }

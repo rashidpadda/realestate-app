@@ -16,53 +16,55 @@ import { UserRole, UsersTwoFAStatus } from '../enum/user.role';
 export class User extends Model<InferAttributes<User>, InferCreationAttributes<User>> {
   @PrimaryKey
   @AutoIncrement
-  @Column(DataType.INTEGER)
-  declare user_id: CreationOptional<number>;
+  @Column({ field: 'user_id', type: DataType.INTEGER })
+  declare userId: CreationOptional<number>;
 
-  @Column(DataType.STRING)
+  @Column({ field: 'user_name', type: DataType.STRING })
   declare userName: string;
 
-  @Column(DataType.STRING)
+  @Column({ field: 'first_name', type: DataType.STRING })
   declare firstName: string;
 
-  @Column(DataType.STRING)
+  @Column({ field: 'last_name', type: DataType.STRING })
   declare lastName: string;
 
-  @Column({ type: DataType.STRING, unique: true })
+  @Column({ field: 'email', type: DataType.STRING, unique: true })
   declare email: string;
 
-  @Column(DataType.STRING)
-  declare password_hash: string;
+  @Column({ field: 'password_hash', type: DataType.STRING })
+  declare passwordHash: string;
 
   @Column({
+    field: 'role',
     type: DataType.ENUM(...Object.values(UserRole)),
     defaultValue: UserRole.CUSTOMER,
   })
   declare role: CreationOptional<UserRole>;
 
   @AllowNull(true)
-  @Column(DataType.STRING)
+  @Column({ field: 'country', type: DataType.STRING })
   declare country?: string;
 
   @AllowNull(true)
-  @Column(DataType.STRING)
+  @Column({ field: 'two_fa_secret', type: DataType.STRING })
   declare twoFaSecret?: string;
 
-  @AllowNull(true)
-  @Column({ type: DataType.BOOLEAN, defaultValue: false })
+  @AllowNull(false)
+  @Column({ field: 'is_two_fa_enabled', type: DataType.BOOLEAN, defaultValue: false })
   declare isTwoFaEnabled: boolean;
 
   @Column({
+    field: 'two_fa_status',
     type: DataType.ENUM(...Object.values(UsersTwoFAStatus)),
     defaultValue: UsersTwoFAStatus.PENDING,
   })
-  declare twoFAstatus: UsersTwoFAStatus;
+  declare twoFAStatus: UsersTwoFAStatus;
 
   @CreatedAt
-  @Column({ type: DataType.DATE })
+  @Column({ field: 'created_at', type: DataType.DATE })
   declare createdAt: CreationOptional<Date>;
 
   @UpdatedAt
-  @Column({ type: DataType.DATE })
+  @Column({ field: 'updated_at', type: DataType.DATE })
   declare updatedAt: CreationOptional<Date>;
 }

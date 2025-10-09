@@ -1,8 +1,7 @@
 {
   "compilerOptions": {
-    "module": "nodenext",
-    "moduleResolution": "nodenext",
-    "resolvePackageJsonExports": true,
+    "module": "CommonJS",
+    "moduleResolution": "node",
     "esModuleInterop": true,
     "isolatedModules": true,
     "declaration": true,
@@ -21,6 +20,34 @@
     "noImplicitAny": false,
     "strictBindCallApply": false,
     "noFallthroughCasesInSwitch": false,
-    "paths": {}
-  }
+    "paths": {
+      "libs/config/src": [
+        "libs/config/src"
+      ],
+      "libs/config/src/*": [
+        "libs/config/src/*"
+      ],
+      "libs/interface/*": [
+        "libs/interface/*"
+      ],
+      "libs/utils/*": [
+        "libs/utils/*"
+      ],
+      "libs/exception/*": [
+        "libs/exception/*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.js",
+    ".eslintrc.js",
+    "commitlint.config.js",
+    "lint-staged.config.js",
+    "apps/**/*.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
 }
