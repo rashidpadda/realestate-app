@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "declaration": false,
+    "outDir": "../../dist/apps/users"
+  },
+  "include": [
+    "src/**/*",
+    "src/**/*.ts",
+    ".eslintrc.js",
+    "nest-cli.json"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "test",
+    "**/*spec.ts",
+  ]
+}

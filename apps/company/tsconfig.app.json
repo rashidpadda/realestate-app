@@ -5,7 +5,10 @@
     "outDir": "../../dist/apps/company"
   },
   "include": [
-    "src/**/*"
+    "src/**/*",
+    "src/**/*.ts",
+    ".eslintrc.js",
+    "nest-cli.json"
   ],
   "exclude": [
     "node_modules",

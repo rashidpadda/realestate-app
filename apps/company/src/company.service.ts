@@ -12,8 +12,7 @@ export class CompanyService {
   constructor(
     @InjectModel(Company)
     private readonly companyModel: typeof Company,
-
-  ) { }
+  ) {}
 
   async registerCompany(registerCompanyInterface: RegisterCompanyInterface) {
     try {
@@ -45,13 +44,13 @@ export class CompanyService {
 
       if (existingCompany) {
         if (existingCompany.companyName === companyName) {
-          throw MicroserviceException.Conflict("Company with this name already exists");
+          throw MicroserviceException.Conflict('Company with this name already exists');
         }
         if (existingCompany.companyEmail === companyEmail) {
-          throw MicroserviceException.Conflict("Company with this email already exists");
+          throw MicroserviceException.Conflict('Company with this email already exists');
         }
         if (companyTradeMark && existingCompany.companyTradeMark === companyTradeMark) {
-          throw MicroserviceException.Conflict("Company with this trade mark already exists");
+          throw MicroserviceException.Conflict('Company with this trade mark already exists');
         }
       }
 
@@ -71,7 +70,6 @@ export class CompanyService {
         verified,
       });
 
-
       const companyData = {
         // companyId: company.companyId,
         companyName: company.companyName,
@@ -79,27 +77,24 @@ export class CompanyService {
         companyTradeMark: company.companyTradeMark,
         website: company.website,
         companyLogo: company.companyLogo,
-        verified: company.verified
+        verified: company.verified,
       };
 
       return new ApiResponse(
-        "Company registered successfully",
+        'Company registered successfully',
         201,
         companyData,
         undefined,
         '',
-        true
+        true,
       );
     } catch (error) {
       if (error instanceof MicroserviceException) {
         throw error;
       }
-      throw MicroserviceException.InternalError(
-        error.message || "An unexpected error occurred",
-      );
+      throw MicroserviceException.InternalError(error.message || 'An unexpected error occurred');
     }
   }
-
 
   async getCompanyDetailById(companyId: number) {
     try {
@@ -131,18 +126,15 @@ export class CompanyService {
         getCompanyData,
         undefined,
         '',
-        true
+        true,
       );
     } catch (error) {
       if (error instanceof MicroserviceException) {
         throw error;
       }
-      throw MicroserviceException.InternalError(
-        error.message || 'An unexpected error occurred',
-      );
+      throw MicroserviceException.InternalError(error.message || 'An unexpected error occurred');
     }
   }
-
 
   async getAllCompaniesList(globalPagintion: GlobalPagintion) {
     const { page, pageSize, search = '' } = globalPagintion;
@@ -154,7 +146,7 @@ export class CompanyService {
         whereClause['$or'] = [
           { companyName: { $like: `%${search}%` } },
           { companyEmail: { $like: `%${search}%` } },
-          { companyTradeMark: { $like: `%${search}%` } }
+          { companyTradeMark: { $like: `%${search}%` } },
         ];
       }
 
@@ -163,7 +155,7 @@ export class CompanyService {
         where: whereClause,
         offset,
         limit: pageSize,
-        order: [['companyId', 'DESC']]
+        order: [['companyId', 'DESC']],
       });
 
       // Map companies to the expected GetCompanyData format
@@ -191,7 +183,7 @@ export class CompanyService {
           page,
           pageSize,
           total,
-          totalPages: Math.ceil(total / pageSize)
+          totalPages: Math.ceil(total / pageSize),
         },
         '',
         true,
@@ -200,24 +192,16 @@ export class CompanyService {
       if (error instanceof MicroserviceException) {
         throw error;
       }
-      throw MicroserviceException.InternalError(
-        error.message || 'An unexpected error occurred',
-      );
+      throw MicroserviceException.InternalError(error.message || 'An unexpected error occurred');
     }
   }
 
-  async updateCompanyById(
-    companyId: number,
-    updateData: RegisterCompanyInterface
-  ) {
+  async updateCompanyById(companyId: number, updateData: RegisterCompanyInterface) {
     try {
-      const [affectedRows, [updatedCompany]] = await this.companyModel.update(
-        updateData,
-        {
-          where: { companyId },
-          returning: true,
-        }
-      );
+      const [affectedRows, [updatedCompany]] = await this.companyModel.update(updateData, {
+        where: { companyId },
+        returning: true,
+      });
 
       if (!affectedRows || !updatedCompany) {
         throw MicroserviceException.NotFound('Company not found');
@@ -246,19 +230,15 @@ export class CompanyService {
         responseData,
         undefined,
         '',
-        true
+        true,
       );
     } catch (error) {
       if (error instanceof MicroserviceException) {
         throw error;
       }
-      throw MicroserviceException.InternalError(
-        error?.message || 'An unexpected error occurred'
-      );
+      throw MicroserviceException.InternalError(error?.message || 'An unexpected error occurred');
     }
   }
-
-
 
   async deleteCompanyById(companyId: number) {
     try {
@@ -270,27 +250,12 @@ export class CompanyService {
 
       await company.destroy();
 
-      return new ApiResponse(
-        'Company deleted successfully',
-        200,
-        null,
-        undefined,
-        '',
-        true
-      );
+      return new ApiResponse('Company deleted successfully', 200, null, undefined, '', true);
     } catch (error) {
       if (error instanceof MicroserviceException) {
         throw error;
       }
-      throw MicroserviceException.InternalError(
-        error.message || 'An unexpected error occurred'
-      );
+      throw MicroserviceException.InternalError(error.message || 'An unexpected error occurred');
     }
   }
-
-
-
-
 }
-
-

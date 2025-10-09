@@ -1,9 +1,13 @@
-import { Controller, Post, Body, Get, Param, Query, Delete, Put } from '@nestjs/common';
+import { Controller, Post, Body, Get, Param, Query, Delete, Put, UseGuards } from '@nestjs/common';
 import { GrpcClientService } from '../grpc-clients/grpc-client.service';
 import callGrpc from '../utils/callGrpc';
 import { RegisterCompanyDto } from './dto/create.company.dto';
+import { JwtAuthGuard } from '../auth/jwt.guard';
+
+
 
 @Controller('company')
+// @UseGuards(JwtAuthGuard)
 export class CompanyController {
     private companyService: any;
 
@@ -17,6 +21,8 @@ export class CompanyController {
     }
 
     @Post('register')
+    // @Roles(Role.ADMIN)
+    // @UseGuards(RolesGuard)
     async register(@Body() body: RegisterCompanyDto) {
         return await callGrpc(
             () => this.getCompanyService(),
@@ -43,9 +49,10 @@ export class CompanyController {
             'Failed to get company list'
         );
     }
-
+    @UseGuards(JwtAuthGuard)
     @Get(':companyId')
     async getCompanyDetailById(@Param('companyId') companyId: number) {
+        console.log(companyId, "companyId");
         return await callGrpc(
             () => this.getCompanyService(),
             'GetCompany',

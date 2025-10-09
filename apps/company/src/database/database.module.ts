@@ -1,6 +1,6 @@
 // src/database/database.module.ts
 import { Module } from '@nestjs/common';
-import { databaseProviders } from './database.providers';
+import { databaseProviders } from './database.providers.js';
 
 @Module({
   providers: [...databaseProviders],

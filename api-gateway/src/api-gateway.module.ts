@@ -1,19 +1,19 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
 import { ApiGatewayController } from './api-gateway.controller';
 import { ApiGatewayService } from './api-gateway.service';
 import { GrpcClientModule } from './grpc-clients/grpc-client.module';
-import { AuthController } from './auth/auth.controller';
 import { CompanyController } from './company/company.controller';
+import { UsersController } from './users/users.controller';
+import { AuthModule } from './auth/auth.module';
+import { EnvConfigModule } from 'libs/config/src/env-config.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-    }),
+    EnvConfigModule,
     GrpcClientModule,
+    AuthModule,
   ],
-  controllers: [ApiGatewayController, AuthController, CompanyController],
-  providers: [ApiGatewayService],
+  controllers: [ApiGatewayController, UsersController, CompanyController],
+  providers: [ApiGatewayService,],
 })
 export class ApiGatewayModule { }

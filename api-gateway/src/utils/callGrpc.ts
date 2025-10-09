@@ -9,7 +9,7 @@ export default async function callGrpc(
     errorMessage: string
 ) {
     try {
-        console.log('Calling gRPC method:', method, 'with body:', body, "errorMessage", errorMessage);
+        console.log('Calling gRPC method:', method, 'with body:', body);
 
         const service = getService();
         const result$ = service[method](body);

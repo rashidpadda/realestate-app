@@ -5,7 +5,10 @@
     "outDir": "../dist/api-gateway"
   },
   "include": [
-    "src/**/*"
+    "src/**/*",
+    "src/**/*.ts",
+    ".eslintrc.js",
+    "nest-cli.json"
   ],
   "exclude": [
     "node_modules",
