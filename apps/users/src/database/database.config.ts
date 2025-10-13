@@ -1,4 +1,4 @@
-import { EnvConfigService } from 'libs/config/src/index.js';
+import { EnvConfigService } from 'libs/config/src';
 
 interface DbConfig {
   username: string;

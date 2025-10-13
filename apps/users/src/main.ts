@@ -1,9 +1,9 @@
 import { NestFactory } from '@nestjs/core';
 import { Transport, MicroserviceOptions } from '@nestjs/microservices';
 import { join } from 'path';
-import { UsersModule } from './users.module.js';
-import { EnvConfigService } from 'libs/config/src/index.js';
 import * as dotenv from 'dotenv';
+import { EnvConfigService } from 'libs/config/src';
+import { UsersModule } from './users.module';
 dotenv.config({ path: 'apps/users/.env' });
 
 async function bootstrap() {

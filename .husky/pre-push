@@ -1,12 +1,39 @@
-#!/bin/sh
+#!/bin/bash
 
+# Allowed naming patterns for feature branches
 ALLOWED_BRANCHES="^(feature|bugfix|hotfix|release)\/[a-z0-9._-]+$"
-BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
 
-if ! echo "$BRANCH_NAME" | grep -Eq "$ALLOWED_BRANCHES"; then
+# Get the current branch name
+BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+REMOTE_BRANCH=$(git rev-parse --abbrev-ref @{u} 2>/dev/null)
+
+# Enforce naming convention for feature branches
+if ! echo "$BRANCH_NAME" | grep -Eq "$ALLOWED_BRANCHES|^(dev|qa|pre-prod|master)$"; then
   echo "✖ Invalid branch name: $BRANCH_NAME"
-  echo "Allowed patterns: feature/*, bugfix/*, hotfix/*, release/*"
+  echo "Allowed patterns: feature/*, bugfix/*, hotfix/*, release/*, dev, qa, pre-prod, master"
   exit 1
 fi
 
+# Prevent direct pushes to protected branches
+if [[ "$BRANCH_NAME" =~ ^(master|pre-prod|qa)$ ]]; then
+  echo "🚫 Direct push to $BRANCH_NAME is not allowed."
+  echo "Please merge changes through a Pull Request."
+  exit 1
+fi
+
+# Warn when pushing to develop (dev)
+if [[ "$BRANCH_NAME" == "dev" ]]; then
+  echo "⚠️  You are pushing to the development branch."
+  echo "Make sure this is intentional and reviewed."
+fi
+
+# Safety check: force pushes not allowed on shared branches
+if [[ "$BRANCH_NAME" =~ ^(dev|qa|pre-prod|master)$ ]]; then
+  if git push --dry-run --force-with-lease >/dev/null 2>&1; then
+    echo "🚫 Force pushing is not allowed on shared branches ($BRANCH_NAME)."
+    exit 1
+  fi
+fi
+
+echo "✅ Push rules passed for branch: $BRANCH_NAME"
 exit 0
