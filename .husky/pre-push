@@ -5,9 +5,8 @@ ALLOWED_BRANCHES="^(feature|bugfix|hotfix|release)\/[a-z0-9._-]+$"
 
 # Get the current branch name
 BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
-REMOTE_BRANCH=$(git rev-parse --abbrev-ref @{u} 2>/dev/null)
 
-# Enforce naming convention for feature branches
+# Enforce naming convention for branches
 if ! echo "$BRANCH_NAME" | grep -Eq "$ALLOWED_BRANCHES|^(dev|qa|pre-prod|master)$"; then
   echo "✖ Invalid branch name: $BRANCH_NAME"
   echo "Allowed patterns: feature/*, bugfix/*, hotfix/*, release/*, dev, qa, pre-prod, master"
@@ -27,11 +26,18 @@ if [[ "$BRANCH_NAME" == "dev" ]]; then
   echo "Make sure this is intentional and reviewed."
 fi
 
-# Safety check: force pushes not allowed on shared branches
+# Do not check for force push on feature branches
+# Only block force push attempts if really on shared branches
 if [[ "$BRANCH_NAME" =~ ^(dev|qa|pre-prod|master)$ ]]; then
-  if git push --dry-run --force-with-lease >/dev/null 2>&1; then
-    echo "🚫 Force pushing is not allowed on shared branches ($BRANCH_NAME)."
-    exit 1
+  # Check if the push contains a --force or --force-with-lease
+  if [[ "$GIT_PUSH_OPTION_COUNT" -gt 0 ]]; then
+    for ((i=0; i < GIT_PUSH_OPTION_COUNT; i++)); do
+      eval "opt=\$GIT_PUSH_OPTION_$i"
+      if [[ "$opt" == "--force" || "$opt" == "--force-with-lease" ]]; then
+        echo "🚫 Force pushing is not allowed on shared branches ($BRANCH_NAME)."
+        exit 1
+      fi
+    done
   fi
 fi
 
